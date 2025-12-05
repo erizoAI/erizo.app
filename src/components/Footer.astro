@@ -1,0 +1,49 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-16">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+			<div class="md:col-span-2">
+				<div class="flex items-center gap-3 mb-4">
+					<div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full shadow-lg flex items-center justify-center overflow-hidden">
+						<img src="/images/erizo_logo.png" alt="Erizo" class="w-8 h-8 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+						<svg class="w-7 h-7 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+						</svg>
+					</div>
+					<h3 class="text-2xl font-bold">Erizo</h3>
+				</div>
+				<p class="text-gray-300 text-lg mb-6">Sistema de inventario inteligente para pequeños y medianos negocios.</p>
+				<p class="text-gray-400 text-sm">Gestiona tu stock sin complicaciones, registra ventas y obtén recomendaciones diarias.</p>
+			</div>
+			
+			<div>
+				<h3 class="text-lg font-semibold mb-4 text-orange-400">Producto</h3>
+				<ul class="space-y-3">
+					<li><a href="/#features" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">Características</a></li>
+					<li><a href="/#precios" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">Precios</a></li>
+					<li><a href="/blog" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">Blog</a></li>
+					<li><a href="/faq" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">FAQ</a></li>
+				</ul>
+			</div>
+			
+			<div>
+				<h3 class="text-lg font-semibold mb-4 text-orange-400">Legal</h3>
+				<ul class="space-y-3">
+					<li><a href="/contacto" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">Contacto</a></li>
+					<li><a href="/privacidad" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">Privacidad</a></li>
+					<li><a href="/terminos" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">Términos</a></li>
+					<li><a href="/cookies" class="text-gray-300 hover:text-orange-400 transition-colors duration-200">Cookies</a></li>
+				</ul>
+			</div>
+		</div>
+		
+		<div class="border-t border-gray-700 pt-8 text-center">
+			<p class="text-gray-400 text-sm">
+				&copy; {currentYear} Erizo. Todos los derechos reservados.
+			</p>
+		</div>
+	</div>
+</footer>

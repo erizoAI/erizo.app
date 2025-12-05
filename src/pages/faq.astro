@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const faqs = [
+	{
+		category: "Generales",
+		icon: "❓",
+		questions: [
+			{
+				q: "¿Qué es Erizo?",
+				a: "Erizo es un sistema de inventario inteligente diseñado específicamente para pequeños y medianos negocios. Te ayuda a gestionar tu stock, registrar ventas y obtener recomendaciones diarias sin complicaciones."
+			},
+			{
+				q: "¿Necesito conocimientos técnicos para usar Erizo?",
+				a: "No. Erizo está diseñado para ser intuitivo y fácil de usar. Si sabes usar WhatsApp o redes sociales, podrás usar Erizo sin problema."
+			},
+			{
+				q: "¿Funciona sin internet?",
+				a: "Erizo es una aplicación web, por lo que necesitas conexión a internet. Sin embargo, estamos trabajando en funcionalidades offline para el futuro."
+			}
+		]
+	},
+	{
+		category: "Precios y Planes",
+		icon: "💳",
+		questions: [
+			{
+				q: "¿El plan gratuito es realmente gratis?",
+				a: "Sí, totalmente gratis. Sin tarjeta de crédito, sin compromisos. Puedes usar el plan Iniciante indefinidamente con hasta 100 productos."
+			},
+			{
+				q: "¿Puedo cambiar de plan en cualquier momento?",
+				a: "Sí, puedes actualizar o reducir tu plan cuando quieras. Los cambios se reflejan inmediatamente."
+			},
+			{
+				q: "¿Qué métodos de pago aceptan?",
+				a: "Aceptamos tarjetas de crédito/débito, transferencias bancarias y pagos con Yape/Plin para clientes en Perú."
+			}
+		]
+	},
+	{
+		category: "Funcionalidades",
+		icon: "⚙️",
+		questions: [
+			{
+				q: "¿Puedo gestionar varias sucursales?",
+				a: "Sí, el plan Profesional te permite gestionar hasta 3 sucursales desde una sola cuenta con vista centralizada."
+			},
+			{
+				q: "¿Cómo funcionan las recomendaciones diarias?",
+				a: "Erizo analiza tu historial de ventas y te envía cada mañana una recomendación clara sobre qué productos necesitan atención: cuáles reponer, cuáles están en riesgo, etc."
+			},
+			{
+				q: "¿Puedo exportar mis datos?",
+				a: "Sí, puedes exportar tus reportes a Excel o PDF en cualquier momento. Tus datos son tuyos."
+			}
+		]
+	},
+	{
+		category: "Seguridad",
+		icon: "🔒",
+		questions: [
+			{
+				q: "¿Mis datos están seguros?",
+				a: "Absolutamente. Usamos encriptación de grado empresarial, backups diarios automáticos y servidores certificados. Tu información nunca se comparte con terceros."
+			},
+			{
+				q: "¿Qué pasa si olvido mi contraseña?",
+				a: "Puedes recuperarla fácilmente desde la pantalla de login usando tu email registrado."
+			},
+			{
+				q: "¿Puedo dar acceso a mi equipo?",
+				a: "Sí, el plan Profesional permite hasta 5 usuarios con permisos personalizados por rol."
+			}
+		]
+	},
+	{
+		category: "Migración",
+		icon: "🚀",
+		questions: [
+			{
+				q: "¿Cómo migro desde Excel?",
+				a: "Puedes importar tus productos desde un archivo Excel fácilmente. También tenemos una guía paso a paso en nuestro blog."
+			},
+			{
+				q: "¿Ofrecen ayuda para configurar el sistema?",
+				a: "Sí, ofrecemos onboarding gratuito por videollamada para nuevos clientes del plan Profesional."
+			},
+			{
+				q: "¿Cuánto tiempo toma implementar Erizo?",
+				a: "La mayoría de nuestros clientes están operando en menos de 2 horas. La configuración inicial es muy rápida."
+			}
+		]
+	}
+];
+---
+
+<Layout title="Preguntas Frecuentes - Erizo" description="Respuestas a las preguntas más comunes sobre Erizo, nuestro sistema de inventario para pequeños y medianos negocios.">
+	<Header />
+	
+	<main class="bg-gradient-to-br from-orange-50 via-white to-purple-50 py-16">
+		<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+			<!-- Hero -->
+			<div class="text-center mb-16">
+				<div class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-100 to-orange-200 px-4 py-2 rounded-full text-sm font-semibold text-orange-900 mb-6 shadow-sm">
+					<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+					</svg>
+					Preguntas Frecuentes
+				</div>
+				
+				<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+					¿Tienes <span class="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">dudas</span>?
+				</h1>
+				
+				<p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+					Aquí encontrarás respuestas a las preguntas más comunes. Si no encuentras lo que buscas, 
+					<a href="/contacto" class="text-orange-600 font-semibold hover:underline">contáctanos</a>.
+				</p>
+			</div>
+
+			<!-- FAQ Categories -->
+			<div class="space-y-8">
+				{faqs.map(category => (
+					<div class="bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
+						<div class="flex items-center gap-3 mb-6">
+							<div class="text-4xl">{category.icon}</div>
+							<h2 class="text-2xl font-bold text-gray-900">{category.category}</h2>
+						</div>
+						
+						<div class="space-y-6">
+							{category.questions.map((item, index) => (
+								<details class="group" open={index === 0}>
+									<summary class="flex justify-between items-center cursor-pointer list-none p-4 rounded-xl hover:bg-orange-50 transition-colors">
+										<h3 class="font-semibold text-gray-900 pr-4">{item.q}</h3>
+										<svg class="w-5 h-5 text-orange-600 transform group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+										</svg>
+									</summary>
+									<div class="mt-3 pl-4 pr-4 pb-2 text-gray-700 leading-relaxed">
+										{item.a}
+									</div>
+								</details>
+							))}
+						</div>
+					</div>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-16 bg-gradient-to-br from-orange-50 to-purple-50 rounded-3xl p-8 sm:p-12 text-center border border-orange-200 shadow-lg">
+				<h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
+					¿No encontraste tu respuesta?
+				</h3>
+				<p class="text-lg text-gray-700 mb-6 max-w-2xl mx-auto">
+					Nuestro equipo está listo para ayudarte con cualquier duda que tengas.
+				</p>
+				<a href="/contacto" class="inline-block bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1">
+					Contactar soporte
+				</a>
+			</div>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>

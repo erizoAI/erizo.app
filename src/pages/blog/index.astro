@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<Layout title="Blog - Erizo" description="Consejos, guías y mejores prácticas para gestionar tu inventario de manera efectiva.">
+	<Header />
+	
+	<!-- Hero Section -->
+	<section class="bg-gradient-to-br from-orange-50 via-white to-purple-50 py-16 border-b border-gray-100">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<div class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-100 to-orange-200 px-4 py-2 rounded-full text-sm font-semibold text-orange-900 mb-6 shadow-sm">
+				<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+					<path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+				</svg>
+				{posts.length} Artículos publicados
+			</div>
+			
+			<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+				Blog de <span class="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">Erizo</span>
+			</h1>
+			
+			<p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+				Guías prácticas, consejos y estrategias para gestionar tu inventario como un profesional. 
+				<span class="font-semibold text-orange-600">Sin complicaciones.</span>
+			</p>
+		</div>
+	</section>
+
+	<!-- Posts Grid -->
+	<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+			{posts.map((post, index) => (
+				<article class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-orange-200 hover:-translate-y-2">
+					<a href={`/blog/${post.slug}`} class="block">
+						<!-- Image -->
+						<div class="relative h-56 bg-gradient-to-br from-orange-100 to-purple-100 overflow-hidden">
+							<img 
+								class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" 
+								src={post.data.heroImage} 
+								alt={post.data.title}
+								loading={index < 6 ? "eager" : "lazy"}
+								onerror="this.src='/images/erizo_logo.png'; this.classList.add('p-16', 'object-contain')"
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+						</div>
+						
+						<!-- Content -->
+						<div class="p-6">
+							<!-- Meta -->
+							<div class="flex items-center gap-3 text-sm text-gray-500 mb-3">
+								<time datetime={post.data.pubDate.toISOString()} class="flex items-center gap-1.5">
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+									</svg>
+									{post.data.pubDate.toLocaleDateString('es-ES', {
+										year: 'numeric',
+										month: 'short',
+										day: 'numeric',
+									})}
+								</time>
+								<span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+								<span class="flex items-center gap-1.5">
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+									</svg>
+									5 min
+								</span>
+							</div>
+
+							<!-- Title -->
+							<h2 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-orange-600 transition-colors duration-200">
+								{post.data.title}
+							</h2>
+							
+							<!-- Description -->
+							<p class="text-gray-600 line-clamp-3 mb-4 leading-relaxed">
+								{post.data.description}
+							</p>
+
+							<!-- Read More -->
+							<div class="flex items-center gap-2 text-orange-600 font-semibold group-hover:gap-3 transition-all duration-200">
+								<span>Leer artículo</span>
+								<svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+								</svg>
+							</div>
+						</div>
+					</a>
+				</article>
+			))}
+		</div>
+
+		<!-- Mensaje si no hay posts -->
+		{posts.length === 0 && (
+			<div class="text-center py-16">
+				<div class="inline-flex items-center justify-center w-16 h-16 bg-orange-100 rounded-full mb-4">
+					<svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+					</svg>
+				</div>
+				<h3 class="text-2xl font-bold text-gray-900 mb-2">No hay artículos todavía</h3>
+				<p class="text-gray-600">Pronto publicaremos contenido interesante.</p>
+			</div>
+		)}
+	</main>
+
+	<Footer />
+</Layout>

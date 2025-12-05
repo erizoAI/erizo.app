@@ -1,0 +1,487 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Erizo — Gestiona tu inventario de forma inteligente" description="Software de inventario multi-tienda. Control de stock, ventas, compras, kardex, alertas y reportes inteligentes para negocios que venden productos físicos.">
+	
+	<header class="bg-gradient-to-b from-orange-50 to-white border-b border-orange-100">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+			<div class="flex items-center gap-3">
+				<img src="/images/erizo_logo.png" alt="Erizo" class="w-12 h-12 rounded-full shadow-lg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+				<div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full shadow-lg hidden items-center justify-center">
+					<svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+					</svg>
+				</div>
+				<span class="text-2xl font-bold tracking-tight text-gray-900">ERIZO</span>
+			</div>
+			<a href="https://dashboard.erizo.app/login" class="bg-gray-900 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-gray-800 transition-all duration-200 shadow-md hover:shadow-lg">
+				Ingresar
+			</a>
+		</div>
+	</header>
+
+	<main>
+		<!-- HERO -->
+		<section class="bg-gradient-to-b from-white via-orange-50/30 to-white py-16 lg:py-24">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+				<div class="space-y-8">
+					<div class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 px-4 py-2 rounded-full text-sm font-medium border border-indigo-200 shadow-sm">
+						<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+						<span>Control total, sin caos</span>
+					</div>
+
+					<h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-tight">
+						Gestiona tu <span class="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">INVENTARIO</span><br />
+						de forma <span class="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">INTELIGENTE</span>
+					</h1>
+
+					<p class="text-xl text-gray-600 leading-relaxed max-w-2xl">
+						Controla tus productos, sucursales, ventas y stock en tiempo real. Automatiza tareas, evita pérdidas y toma mejores decisiones con Erizo.
+					</p>
+
+					<div class="flex flex-col sm:flex-row gap-4">
+						<a href="https://dashboard.erizo.app/signup" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-200 shadow-lg hover:shadow-xl text-center">
+							Comienza gratis
+						</a>
+						<a href="#precios" class="text-orange-600 font-semibold px-8 py-4 rounded-lg hover:bg-orange-50 transition-all duration-200 flex items-center justify-center gap-2">
+							Ver planes <span aria-hidden="true">→</span>
+						</a>
+					</div>
+
+					<p class="text-sm text-gray-500">
+						Sin tarjeta de crédito · Comienza con el plan gratuito
+					</p>
+				</div>
+
+				<!-- PANEL EJEMPLO -->
+				<div class="relative">
+					<div class="absolute -inset-4 bg-gradient-to-r from-orange-200 to-purple-200 rounded-3xl blur-2xl opacity-30"></div>
+					<div class="relative bg-white rounded-2xl shadow-2xl border border-gray-200 p-6 max-w-md mx-auto transform hover:scale-105 transition-transform duration-300">
+						<div class="flex items-center justify-between mb-6">
+							<div class="flex items-center gap-3">
+								<div class="w-12 h-12 bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl flex items-center justify-center overflow-hidden">
+									<img src="/images/erizo_logo.png" alt="Erizo" class="w-8 h-8 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+									<svg class="w-7 h-7 text-orange-600 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+									</svg>
+								</div>
+								<div>
+									<div class="font-bold text-gray-900">Control en tiempo real</div>
+									<div class="text-xs text-gray-500">Dashboard de inventario</div>
+								</div>
+							</div>
+							<span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-green-200">Stock OK</span>
+						</div>
+
+						<div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-4 mb-6 text-sm text-indigo-900 border border-indigo-200">
+							<strong>Alerta:</strong> 3 productos cerca del mínimo en Sucursal Centro. <strong>Revisar antes de las 18:00</strong>.
+						</div>
+
+						<div class="grid grid-cols-3 gap-3 text-center">
+							<div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+								<span class="block text-xs text-gray-500 mb-1">Stock total</span>
+								<span class="block font-bold text-gray-900 text-lg">2,847</span>
+							</div>
+							<div class="bg-orange-50 rounded-lg p-3 border border-orange-200">
+								<span class="block text-xs text-orange-600 mb-1">En alerta</span>
+								<span class="block font-bold text-orange-700 text-lg">12</span>
+							</div>
+							<div class="bg-blue-50 rounded-lg p-3 border border-blue-200">
+								<span class="block text-xs text-blue-600 mb-1">Sucursales</span>
+								<span class="block font-bold text-blue-900 text-lg">3</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- BENEFICIOS -->
+		<section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Todo lo que necesitas para crecer</h2>
+					<p class="text-xl text-gray-600">Control profesional sin complicaciones.</p>
+				</div>
+
+				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+					{[
+						{ icon: '🏪', title: 'Control total del stock', text: 'En todas tus tiendas o almacenes desde un solo lugar.' },
+						{ icon: '🔔', title: 'Alertas inteligentes', text: 'Baja rotación, vencimientos y productos agotados.' },
+						{ icon: '📋', title: 'Trazabilidad completa', text: 'Movimientos siempre registrados para auditoría.' },
+						{ icon: '🔄', title: 'Multi-tienda sin caos', text: 'Transfiere stock entre sucursales fácilmente.' },
+						{ icon: '🧾', title: 'Ventas automáticas', text: 'Registra y descuenta inventario al instante.' },
+						{ icon: '📦', title: 'Proveedores organizados', text: 'Compras con historial y alertas de recepción.' },
+						{ icon: '📊', title: 'Reportes claros', text: 'Decisiones más rápidas basadas en datos reales.' },
+						{ icon: '👥', title: 'Accesos por roles', text: 'Permisos específicos según tus empleados.' },
+						{ icon: '📈', title: 'Escala sin límites', text: 'Añade sucursales y productos cuando creces.' },
+					].map(benefit => (
+						<article class="bg-white p-6 rounded-2xl border border-gray-200 hover:shadow-lg transition-all duration-300">
+							<div class="text-4xl mb-3">{benefit.icon}</div>
+							<h3 class="text-lg font-bold text-gray-900 mb-2">{benefit.title}</h3>
+							<p class="text-gray-600 text-sm">{benefit.text}</p>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- CARACTERÍSTICAS -->
+		<section id="features" class="py-20 bg-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Características de Erizo</h2>
+					<p class="text-xl text-gray-600">Herramientas profesionales para tu negocio.</p>
+				</div>
+
+				<div class="grid md:grid-cols-2 gap-12">
+					<div class="space-y-6">
+						<div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border border-blue-200">
+							<h3 class="text-2xl font-bold text-gray-900 mb-4">📦 Inventario profesional</h3>
+							<ul class="space-y-3 text-gray-700">
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Catálogo with costo, precio, descripción y variaciones</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Mínimos y máximos para evitar quiebres de stock</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Kardex automático con historial completo</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Control de merma, pérdidas y caducidad</span>
+								</li>
+							</ul>
+						</div>
+
+						<div class="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl border border-green-200">
+							<h3 class="text-2xl font-bold text-gray-900 mb-4">🏬 Multi-sucursal</h3>
+							<ul class="space-y-3 text-gray-700">
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Stock separado por tienda o almacén</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Transferencias entre sucursales</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Vista consolidada del inventario global</span>
+								</li>
+							</ul>
+						</div>
+
+						<div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl border border-purple-200">
+							<h3 class="text-2xl font-bold text-gray-900 mb-4">🧾 Ventas y movimientos</h3>
+							<ul class="space-y-3 text-gray-700">
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Venta rápida with descuento automático</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Registro con motivo y usuario responsable</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Conciliación por sucursal o empleado</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="space-y-6">
+						<div class="bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl border border-orange-200">
+							<h3 class="text-2xl font-bold text-gray-900 mb-4">📦 Proveedores y compras</h3>
+							<ul class="space-y-3 text-gray-700">
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-orange-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Gestión completa de proveedores</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-orange-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Recepción con historial de costos</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-orange-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Alertas de recepción y faltantes</span>
+								</li>
+							</ul>
+						</div>
+
+						<div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-8 rounded-2xl border border-indigo-200">
+							<h3 class="text-2xl font-bold text-gray-900 mb-4">👥 Usuarios y roles</h3>
+							<ul class="space-y-3 text-gray-700">
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Accesos específicos por persona</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Control total de permisos por rol</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Auditoría completa de acciones</span>
+								</li>
+							</ul>
+						</div>
+
+						<div class="bg-gradient-to-br from-pink-50 to-pink-100 p-8 rounded-2xl border border-pink-200">
+							<h3 class="text-2xl font-bold text-gray-900 mb-4">📊 Reportes inteligentes</h3>
+							<ul class="space-y-3 text-gray-700">
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-pink-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Productos más vendidos y con mayor rotación</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-pink-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Productos en riesgo de agotarse</span>
+								</li>
+								<li class="flex items-start gap-2">
+									<svg class="w-5 h-5 text-pink-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									<span>Rendimiento por sucursal y categoría</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ¿PARA QUIÉN ES ERIZO? -->
+		<section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">¿Para quién es Erizo?</h2>
+					<p class="text-xl text-gray-600">Minimarkets, abarrotes, restaurantes, franquicias, farmacias, distribuidores, ferreterías y tiendas especializadas.</p>
+				</div>
+
+				<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+					{[
+						{ icon: '🏪', name: 'Minimarkets' },
+						{ icon: '🍔', name: 'Restaurantes' },
+						{ icon: '💊', name: 'Farmacias' },
+						{ icon: '🔧', name: 'Ferreterías' },
+						{ icon: '📦', name: 'Distribuidores' },
+						{ icon: '🛒', name: 'Abarrotes' },
+						{ icon: '🏢', name: 'Franquicias' },
+						{ icon: '🎯', name: 'Tiendas especializadas' },
+					].map(business => (
+						<div class="bg-white p-6 rounded-2xl border border-gray-200 hover:shadow-lg transition-all text-center">
+							<div class="text-5xl mb-3">{business.icon}</div>
+							<h3 class="font-bold text-gray-900">{business.name}</h3>
+						</div>
+					))}
+				</div>
+
+				<div class="mt-16 text-center">
+					<p class="text-2xl font-bold text-gray-900 mb-4">Crece sin miedo.</p>
+					<p class="text-xl text-gray-600">Erizo se adapta a tu modelo de negocio, acompañándote en cada etapa.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- PRECIOS -->
+		<section id="precios" class="py-20 bg-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Un plan para cada etapa de tu negocio</h2>
+					<p class="text-xl text-gray-600">Comienza gratis. Actualiza cuando estés listo para escalar.</p>
+				</div>
+
+				<div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+					<!-- STARTER -->
+					<div class="bg-white p-8 rounded-2xl border-2 border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
+						<div class="inline-block bg-gray-100 text-gray-700 text-xs font-bold px-4 py-1.5 rounded-full mb-4">Gratuito</div>
+						<h3 class="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+						<div class="flex items-baseline mb-6">
+							<span class="text-5xl font-extrabold text-gray-900">$0</span>
+							<span class="text-gray-500 ml-2 text-lg">/mes</span>
+						</div>
+						<p class="text-gray-600 mb-8">Perfecto para empezar.</p>
+						
+						<a href="https://dashboard.erizo.app/signup" class="w-full bg-gray-100 text-gray-900 font-bold py-4 rounded-lg hover:bg-gray-200 transition-colors mb-8 shadow-md block text-center">
+							Empieza gratis
+						</a>
+
+						<ul class="space-y-4 text-sm">
+							{[
+								'1 tienda o almacén',
+								'Hasta 200 productos',
+								'2 usuarios',
+								'Inventario básico',
+								'Reportes esenciales',
+								'Alertas estándar',
+							].map(item => (
+								<li class="flex items-center text-gray-700">
+									<svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									{item}
+								</li>
+							))}
+						</ul>
+					</div>
+
+					<!-- PRO -->
+					<div class="bg-gradient-to-br from-orange-50 to-white p-8 rounded-2xl border-2 border-orange-500 shadow-2xl relative transform md:scale-105 hover:scale-110 transition-transform duration-300">
+						<div class="absolute -top-4 right-8 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg">Más popular</div>
+						<h3 class="text-2xl font-bold text-gray-900 mb-2">Pro</h3>
+						<div class="flex items-baseline mb-6">
+							<span class="text-5xl font-extrabold bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">$49</span>
+							<span class="text-gray-500 ml-2 text-lg">/mes</span>
+						</div>
+						<p class="text-gray-600 mb-8">Para negocios en crecimiento.</p>
+						
+						<a href="https://dashboard.erizo.app/signup" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold py-4 rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-200 mb-8 shadow-lg block text-center">
+							Actualizar a Pro
+						</a>
+
+						<ul class="space-y-4 text-sm">
+							{[
+								'Hasta 5 tiendas',
+								'Hasta 5,000 productos',
+								'10 usuarios',
+								'IA para rotación y reabastecimiento',
+								'Inventario avanzado',
+								'Ventas y compras',
+								'Reportes avanzados',
+								'Auditoría completa',
+							].map(item => (
+								<li class="flex items-center text-gray-700">
+									<svg class="w-5 h-5 text-orange-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									{item}
+								</li>
+							))}
+						</ul>
+					</div>
+
+					<!-- EMPRESA -->
+					<div class="bg-white p-8 rounded-2xl border-2 border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
+						<div class="inline-block bg-gradient-to-r from-purple-100 to-purple-200 text-purple-700 text-xs font-bold px-4 py-1.5 rounded-full mb-4">Personalizado</div>
+						<h3 class="text-2xl font-bold text-gray-900 mb-2">Empresa</h3>
+						<div class="flex items-baseline mb-6">
+							<span class="text-3xl font-extrabold text-gray-900">Contáctanos</span>
+						</div>
+						<p class="text-gray-600 mb-8">Para operaciones grandes.</p>
+						
+						<a href="/contacto" class="w-full bg-gray-900 text-white font-bold py-4 rounded-lg hover:bg-gray-800 transition-colors mb-8 shadow-md block text-center">
+							Solicitar demo
+						</a>
+
+						<ul class="space-y-4 text-sm">
+							{[
+								'Tiendas ilimitadas',
+								'Usuarios ilimitados',
+								'Integraciones personalizadas',
+								'Soporte premium',
+								'Métricas avanzadas de negocio',
+								'Acompañamiento dedicado',
+							].map(item => (
+								<li class="flex items-center text-gray-700">
+									<svg class="w-5 h-5 text-purple-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+									{item}
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+
+				<p class="text-center text-gray-600 mt-12">Encuentra el plan ideal para tu negocio y cambia cuando lo necesites.</p>
+			</div>
+		</section>
+
+		<!-- CÓMO FUNCIONA -->
+		<section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Cómo funciona Erizo</h2>
+					<p class="text-xl text-gray-600">Configura todo en minutos sin conocimientos técnicos.</p>
+				</div>
+
+				<div class="grid md:grid-cols-4 gap-8">
+					{[
+						{ step: '1', title: 'Crea tu cuenta', desc: 'Registro simple y rápido' },
+						{ step: '2', title: 'Registra tus productos', desc: 'Y tus sucursales si tienes varias' },
+						{ step: '3', title: 'Comienza a vender', desc: 'Y controla tu inventario en tiempo real' },
+						{ step: '4', title: 'Activa más herramientas', desc: 'Cuando tu negocio crezca' },
+					].map(item => (
+						<div class="text-center">
+							<div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">
+								{item.step}
+							</div>
+							<h3 class="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
+							<p class="text-gray-600">{item.desc}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- TESTIMONIOS -->
+		<section class="py-20 bg-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Lo que dicen nuestros clientes</h2>
+				</div>
+
+				<div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+					<div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border border-blue-200">
+						<div class="text-4xl mb-4">⭐⭐⭐⭐⭐</div>
+						<p class="text-lg text-gray-700 mb-6 italic">"Antes perdía dinero sin darme cuenta. Con Erizo descubrí qué productos se vencían y recuperé el control."</p>
+						<p class="font-bold text-gray-900">— Juan</p>
+						<p class="text-sm text-gray-600">Minimarket Don Mario</p>
+					</div>
+
+					<div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl border border-purple-200">
+						<div class="text-4xl mb-4">⭐⭐⭐⭐⭐</div>
+						<p class="text-lg text-gray-700 mb-6 italic">"Ahora sé exactamente qué productos me generan ganancias y cuáles no. Erizo me salvó."</p>
+						<p class="font-bold text-gray-900">— María</p>
+						<p class="text-sm text-gray-600">Farmacia Innova</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CONFIANZA -->
+		<section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+				<h2 class="text-3xl font-bold text-gray-900 mb-8">Tu inventario es el corazón de tu negocio.<br />Nosotros lo cuidamos.</h2>
+				
+				<div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+					{[
+						{ icon: '🇵🇪', title: 'Soporte en español', desc: 'Atención personalizada cuando la necesites' },
+						{ icon: '🔄', title: 'Actualizaciones constantes', desc: 'Mejoramos Erizo cada semana' },
+						{ icon: '🔒', title: 'Datos protegidos', desc: 'Seguridad garantizada' },
+					].map(trust => (
+						<div class="bg-white p-6 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
+							<div class="text-4xl mb-3">{trust.icon}</div>
+							<h3 class="font-bold text-gray-900 mb-2">{trust.title}</h3>
+							<p class="text-sm text-gray-600">{trust.desc}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA FINAL -->
+		<section class="py-20 bg-gradient-to-r from-orange-600 to-orange-700 text-white text-center">
+			<div class="max-w-4xl mx-auto px-4">
+				<h2 class="text-4xl sm:text-5xl font-bold mb-6">¿Listo para tener control total de tu inventario?</h2>
+				<p class="text-xl text-orange-100 mb-10">Empieza gratis hoy. No necesitas tarjeta.</p>
+				<a href="https://dashboard.erizo.app/signup" class="inline-block bg-white text-orange-600 px-10 py-5 rounded-xl font-bold text-lg hover:bg-orange-50 transition-all duration-200 shadow-2xl hover:shadow-3xl hover:-translate-y-1">
+					Crear cuenta ahora →
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+

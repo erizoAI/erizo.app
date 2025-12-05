@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Política de Cookies - Erizo" description="Información sobre el uso de cookies en Erizo.">
+	<Header />
+	
+	<main class="bg-white py-16">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="mb-12">
+				<h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4">Política de Cookies</h1>
+				<p class="text-gray-600">Última actualización: Enero 2025</p>
+			</div>
+
+			<div class="prose prose-lg max-w-none prose-headings:text-gray-900 prose-p:text-gray-700">
+				<h2>¿Qué son las cookies?</h2>
+				<p>Las cookies son pequeños archivos de texto que se almacenan en tu navegador cuando visitas un sitio web. Nos ayudan a recordar tus preferencias y mejorar tu experiencia.</p>
+
+				<h2>¿Qué cookies usa Erizo?</h2>
+				
+				<h3>1. Cookies esenciales (Obligatorias)</h3>
+				<p>Necesarias para que el sitio funcione correctamente:</p>
+				<ul>
+					<li><strong>session_token:</strong> Mantiene tu sesión activa (caduca al cerrar el navegador)</li>
+					<li><strong>auth_token:</strong> Verifica tu identidad (caduca en 30 días)</li>
+					<li><strong>csrf_token:</strong> Protección contra ataques (caduca en 1 hora)</li>
+				</ul>
+
+				<h3>2. Cookies de preferencias (Opcionales)</h3>
+				<p>Recuerdan tus configuraciones:</p>
+				<ul>
+					<li><strong>theme:</strong> Modo claro/oscuro (caduca en 1 año)</li>
+					<li><strong>language:</strong> Idioma preferido (caduca en 1 año)</li>
+					<li><strong>timezone:</strong> Zona horaria (caduca en 1 año)</li>
+				</ul>
+
+				<h3>3. Cookies analíticas (Opcionales)</h3>
+				<p>Nos ayudan a entender cómo usas Erizo:</p>
+				<ul>
+					<li><strong>_ga:</strong> Google Analytics - Identificador único (caduca en 2 años)</li>
+					<li><strong>_gid:</strong> Google Analytics - Sesión (caduca en 24 horas)</li>
+				</ul>
+
+				<h2>Cookies de terceros</h2>
+				<p>Actualmente solo usamos Google Analytics. No usamos cookies de redes sociales ni publicidad.</p>
+
+				<h2>¿Cómo controlar las cookies?</h2>
+				<p>Puedes controlar las cookies de varias formas:</p>
+				
+				<h3>En tu navegador:</h3>
+				<ul>
+					<li><strong>Chrome:</strong> Configuración → Privacidad y seguridad → Cookies</li>
+					<li><strong>Firefox:</strong> Opciones → Privacidad y Seguridad → Cookies</li>
+					<li><strong>Safari:</strong> Preferencias → Privacidad → Cookies</li>
+					<li><strong>Edge:</strong> Configuración → Privacidad → Cookies</li>
+				</ul>
+
+				<h3>En Erizo:</h3>
+				<p>Puedes desactivar cookies no esenciales desde tu panel de configuración (próximamente).</p>
+
+				<h2>¿Qué pasa si desactivas las cookies?</h2>
+				<ul>
+					<li>Las cookies esenciales no se pueden desactivar (el servicio no funcionaría)</li>
+					<li>Sin cookies de preferencias, tendrás que configurar tus opciones cada vez</li>
+					<li>Sin cookies analíticas, no podremos mejorar el servicio basándonos en el uso real</li>
+				</ul>
+
+				<h2>Actualizaciones</h2>
+				<p>Si añadimos nuevas cookies, actualizaremos esta política y te notificaremos.</p>
+
+				<h2>Contacto</h2>
+				<p>Preguntas sobre cookies: <a href="mailto:privacidad@erizo.app">privacidad@erizo.app</a></p>
+			</div>
+
+			<div class="mt-12 p-6 bg-orange-50 rounded-2xl border border-orange-200">
+				<p class="text-sm text-gray-700">
+					<strong>Resumen simple:</strong> Usamos pocas cookies y solo las necesarias para que Erizo funcione. No vendemos ni compartimos esta información. Puedes controlarlas desde tu navegador.
+				</p>
+			</div>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
